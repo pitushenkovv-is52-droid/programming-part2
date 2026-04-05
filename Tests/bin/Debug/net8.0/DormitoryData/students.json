@@ -1,0 +1,24 @@
+[
+  {
+    "Id": 1,
+    "FullName": "\u0422\u0435\u0441\u0442 \u0421\u0442\u0443\u0434\u0435\u043D\u0442",
+    "StudentId": "\u0421\u0422-TEST-639110247580896470",
+    "Email": "test@uni.ua",
+    "Phone": "380991234567",
+    "DateOfBirth": "2006-04-05T22:25:58.089647+03:00",
+    "Speciality": "",
+    "Year": 2,
+    "RoomId": null
+  },
+  {
+    "Id": 2,
+    "FullName": "\u0422\u0435\u0441\u0442 \u0421\u0442\u0443\u0434\u0435\u043D\u0442",
+    "StudentId": "\u0421\u0422-TEST-639110248708486170",
+    "Email": "test@uni.ua",
+    "Phone": "380991234567",
+    "DateOfBirth": "2006-04-05T22:27:50.848617+03:00",
+    "Speciality": "",
+    "Year": 2,
+    "RoomId": null
+  }
+]

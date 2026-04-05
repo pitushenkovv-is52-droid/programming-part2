@@ -1,0 +1,122 @@
+[
+  {
+    "Id": 1,
+    "RoomNumber": 888,
+    "Floor": 1,
+    "Capacity": 2,
+    "MonthlyFee": 3000,
+    "Status": 0,
+    "DisplayOccupancy": "0/2",
+    "OccupiedCount": 0
+  },
+  {
+    "Id": 2,
+    "RoomNumber": 999,
+    "Floor": 1,
+    "Capacity": 2,
+    "MonthlyFee": 3000,
+    "Status": 0,
+    "DisplayOccupancy": "0/2",
+    "OccupiedCount": 0
+  },
+  {
+    "Id": 3,
+    "RoomNumber": 888,
+    "Floor": 1,
+    "Capacity": 2,
+    "MonthlyFee": 3000,
+    "Status": 0,
+    "DisplayOccupancy": "0/2",
+    "OccupiedCount": 0
+  },
+  {
+    "Id": 4,
+    "RoomNumber": 999,
+    "Floor": 1,
+    "Capacity": 2,
+    "MonthlyFee": 3000,
+    "Status": 0,
+    "DisplayOccupancy": "0/2",
+    "OccupiedCount": 0
+  },
+  {
+    "Id": 5,
+    "RoomNumber": 888,
+    "Floor": 1,
+    "Capacity": 2,
+    "MonthlyFee": 3000,
+    "Status": 0,
+    "DisplayOccupancy": "0/2",
+    "OccupiedCount": 0
+  },
+  {
+    "Id": 6,
+    "RoomNumber": 999,
+    "Floor": 1,
+    "Capacity": 2,
+    "MonthlyFee": 3000,
+    "Status": 0,
+    "DisplayOccupancy": "0/2",
+    "OccupiedCount": 0
+  },
+  {
+    "Id": 7,
+    "RoomNumber": 888,
+    "Floor": 1,
+    "Capacity": 2,
+    "MonthlyFee": 3000,
+    "Status": 0,
+    "DisplayOccupancy": "0/2",
+    "OccupiedCount": 0
+  },
+  {
+    "Id": 8,
+    "RoomNumber": 999,
+    "Floor": 1,
+    "Capacity": 2,
+    "MonthlyFee": 3000,
+    "Status": 0,
+    "DisplayOccupancy": "0/2",
+    "OccupiedCount": 0
+  },
+  {
+    "Id": 9,
+    "RoomNumber": 866,
+    "Floor": 1,
+    "Capacity": 2,
+    "MonthlyFee": 3000,
+    "Status": 0,
+    "DisplayOccupancy": "0/2",
+    "OccupiedCount": 0
+  },
+  {
+    "Id": 10,
+    "RoomNumber": 907,
+    "Floor": 1,
+    "Capacity": 2,
+    "MonthlyFee": 3000,
+    "Status": 0,
+    "DisplayOccupancy": "0/2",
+    "OccupiedCount": 0
+  },
+  {
+    "Id": 11,
+    "RoomNumber": 852,
+    "Floor": 1,
+    "Capacity": 2,
+    "MonthlyFee": 3000,
+    "Status": 0,
+    "DisplayOccupancy": "0/2",
+    "OccupiedCount": 0
+  },
+  {
+    "Id": 12,
+    "RoomNumber": 976,
+    "Floor": 1,
+    "Capacity": 2,
+    "MonthlyFee": 3000,
+    "Status": 0,
+    "DisplayOccupancy": "0/2",
+    "OccupiedCount": 0
+  }
+]

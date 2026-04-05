@@ -1,0 +1,46 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DormitoryManagementGUI.App"
+             xmlns:local="using:DormitoryManagementGUI"
+             RequestedThemeVariant="Light">
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <!-- Глобальні стилі для кнопок -->
+        <Style Selector="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <!-- Запобігання зміни кольорів при PointerOver - зберегти оригінальні кольори -->
+        <Style Selector="Button:pointerover">
+            <Setter Property="Opacity" Value="0.85"/>
+        </Style>
+
+        <!-- TextBox стилізація -->
+        <Style Selector="TextBox">
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <!-- ComboBox стилізація -->
+        <Style Selector="ComboBox">
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+
+        <!-- TextBlock стилізація -->
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="#333333"/>
+        </Style>
+
+    </Application.Styles>
+
+</Application>

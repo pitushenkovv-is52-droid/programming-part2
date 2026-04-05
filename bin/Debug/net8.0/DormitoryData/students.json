@@ -1,0 +1,90 @@
+[
+  {
+    "Id": 11,
+    "FullName": "\u0423\u043B\u044F",
+    "StudentId": "\u0421\u0422-2026-002",
+    "Email": "student@uni.ua",
+    "Phone": "30290488284082",
+    "DateOfBirth": "2008-11-11T00:00:00",
+    "Speciality": "F6",
+    "Year": 2,
+    "RoomId": 6
+  },
+  {
+    "Id": 12,
+    "FullName": "\u0440\u043E\u043C\u0430",
+    "StudentId": "\u0421\u0422-2026-003",
+    "Email": "student@uni.ua",
+    "Phone": "123456789123",
+    "DateOfBirth": "2006-12-08T00:00:00",
+    "Speciality": "F6",
+    "Year": 2,
+    "RoomId": 7
+  },
+  {
+    "Id": 13,
+    "FullName": "\u0456\u0432\u0430\u043D",
+    "StudentId": "\u0421\u0422-2026-004",
+    "Email": "student@uni.ua",
+    "Phone": "84590890",
+    "DateOfBirth": "2007-12-12T00:00:00",
+    "Speciality": "F3",
+    "Year": 2,
+    "RoomId": 7
+  },
+  {
+    "Id": 14,
+    "FullName": "\u0432\u043B\u0430\u0434",
+    "StudentId": "\u0421\u0422-2026-005",
+    "Email": "student@uni.ua",
+    "Phone": "9580849389",
+    "DateOfBirth": "2008-11-13T00:00:00",
+    "Speciality": "F1",
+    "Year": 2,
+    "RoomId": 7
+  },
+  {
+    "Id": 15,
+    "FullName": "\u0406\u0432\u0430\u043D \u041F\u0435\u0442\u0440\u0435\u043D\u043A\u043E",
+    "StudentId": "\u0421\u0422-2026-005",
+    "Email": "student@uni.ua",
+    "Phone": "380633635471",
+    "DateOfBirth": "2000-01-01T00:00:00",
+    "Speciality": "\u04212",
+    "Year": 2,
+    "RoomId": 6
+  },
+  {
+    "Id": 17,
+    "FullName": "\u0420\u043E\u043C\u0430",
+    "StudentId": "\u0421\u0422-2026-007",
+    "Email": "student@uni.ua",
+    "Phone": "380633635471",
+    "DateOfBirth": "2000-01-01T00:00:00",
+    "Speciality": "\u04212",
+    "Year": 2,
+    "RoomId": 9
+  },
+  {
+    "Id": 18,
+    "FullName": "\u043E\u0430\u043E\u043B\u0432\u0442\u043B \u043B\u0432\u0449\u0443\u043B",
+    "StudentId": "\u0421\u0422-2026-007",
+    "Email": "student@uni.ua",
+    "Phone": "090909090909",
+    "DateOfBirth": "1111-11-11T00:00:00",
+    "Speciality": "2",
+    "Year": 2,
+    "RoomId": 10
+  },
+  {
+    "Id": 19,
+    "FullName": "\u0442\u043B\u0432\u0442\u043B\u0434\u0442",
+    "StudentId": "\u0421\u0422-2026-008",
+    "Email": "student@uni.ua",
+    "Phone": "090909090909",
+    "DateOfBirth": "1111-11-11T00:00:00",
+    "Speciality": "1",
+    "Year": 2,
+    "RoomId": 10
+  }
+]

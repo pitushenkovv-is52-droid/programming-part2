@@ -1,0 +1,521 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:DormitoryManagementGUI.ViewModels"
+        xmlns:conv="using:DormitoryManagementGUI.Converters"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="900"
+        x:Class="DormitoryManagementGUI.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Облік студентів в гуртожитку"
+        WindowStartupLocation="CenterScreen"
+        Width="1400" Height="900">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Window.Resources>
+        <conv:RoomIdToNumberConverter x:Key="RoomIdToNumberConverter"/>
+    </Window.Resources>
+
+    <Grid Background="#FAFAFA" RowDefinitions="70,*">
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#1565C0" Height="70">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="📚 Облік студентів в гуртожитку"
+                           Foreground="White" FontSize="26" FontWeight="Bold"
+                           VerticalAlignment="Center" Margin="30,0"/>
+
+                <!-- ✅ Кнопка Refresh -->
+                <Button Grid.Column="1"
+                        Content="🔄 Оновити дані"
+                        Padding="15,12"
+                        Margin="0,0,20,0"
+                        Background="#FF9800"
+                        Foreground="White"
+                        FontSize="12"
+                        FontWeight="Bold"
+                        VerticalAlignment="Center"
+                        Command="{Binding RefreshDataCommand}"/>
+            </Grid>
+        </Border>
+
+        <!-- Tabs -->
+        <TabControl Grid.Row="1" SelectedIndex="0" Margin="0">
+
+            <!-- СТУДЕНТИ -->
+            <TabItem Header="👥 Студенти" Foreground="black">
+                <Grid ColumnDefinitions="450,*" RowDefinitions="Auto,*">
+
+                    <!-- Ліва панель - форма -->
+                    <Border Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" Background="White" BorderBrush="#080101" BorderThickness="0,0,1,0">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="20" Spacing="15">
+                                <!-- Додавання -->
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="📝 Додати студента" FontSize="14" FontWeight="Bold" Foreground="#1565C0"/>
+
+                                    <StackPanel Spacing="5">
+                                        <TextBlock Text="ПІБ:" FontSize="11" Foreground="#333" FontWeight="Bold"/>
+                                        <TextBox Text="{Binding StudentFullName}" Watermark="Іван Петренко" Padding="10,8" Foreground="#000000"/>
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="5">
+                                        <TextBlock Text="Телефон:" FontSize="11" Foreground="#333" FontWeight="Bold"/>
+                                        <TextBox Text="{Binding StudentPhone}" Watermark="+380991234567" Padding="10,8" Foreground="#000000"/>
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="5">
+                                        <TextBlock Text="Дата народження:" FontSize="11" Foreground="#333" FontWeight="Bold"/>
+                                        <TextBox Text="{Binding StudentBirthDate}" Watermark="01.01.2000" Padding="10,8" Foreground="#000000"/>
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="5">
+                                        <TextBlock Text="Спеціальність:" FontSize="11" Foreground="#333" FontWeight="Bold"/>
+                                        <TextBox Text="{Binding StudentSpeciality}" Watermark="F6" Padding="10,8" Foreground="#000000"/>
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="5">
+                                        <TextBlock Text="Кімната:" FontSize="11" Foreground="#131010" FontWeight="Bold"/>
+                                        <ComboBox ItemsSource="{Binding Rooms}"
+                                                  SelectedItem="{Binding SelectedRoom}"
+                                                  Padding="10,8">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Foreground="#161313">
+                                                        <Run Text="Кімната №"/>
+                                                        <Run Text="{Binding RoomNumber}"/>
+                                                        <Run Text=" (Поверх "/>
+                                                        <Run Text="{Binding Floor}"/>
+                                                        <Run Text=")"/>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </StackPanel>
+
+                                    <Button Content="➕ Додати студента"
+                                            Padding="15,12"
+                                            Background="#4CAF50"
+                                            Foreground="white"
+                                            FontSize="12"
+                                            FontWeight="Bold"
+                                            Command="{Binding AddStudentCommand}"/>
+
+                                    <TextBlock Text="{Binding StudentErrorMessage}"
+                                              FontSize="12"
+                                              Foreground="#F44336"
+                                              TextWrapping="Wrap"
+                                              IsVisible="{Binding StudentErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                                </StackPanel>
+
+                                <Separator/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Права панель -->
+                    <!-- Форма редагування (Row 0) -->
+                    <Border Grid.Column="1" Grid.Row="0" IsVisible="{Binding IsEditingStudent}" Background="#FFF8E1" BorderBrush="#FF9800" BorderThickness="0,0,0,2" Padding="20">
+                        <ScrollViewer MaxHeight="300">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="✏️ Редагувати студента" FontSize="13" FontWeight="Bold" Foreground="#FF9800"/>
+
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="ПІБ:" FontSize="10" Foreground="#333" FontWeight="Bold"/>
+                                    <TextBox Text="{Binding EditStudentFullName}" Padding="8,6" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Телефон:" FontSize="10" Foreground="#333" FontWeight="Bold"/>
+                                    <TextBox Text="{Binding EditStudentPhone}" Padding="8,6" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Дата народження:" FontSize="10" Foreground="#333" FontWeight="Bold"/>
+                                    <TextBox Text="{Binding EditStudentBirthDate}" Watermark="01.01.2000" Padding="8,6" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Спеціальність:" FontSize="10" Foreground="#333" FontWeight="Bold"/>
+                                    <TextBox Text="{Binding EditStudentSpeciality}" Padding="8,6" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Кімната:" FontSize="10" Foreground="#333" FontWeight="Bold"/>
+                                    <ComboBox ItemsSource="{Binding Rooms}" SelectedItem="{Binding EditStudentRoom}" Padding="8,6" FontSize="10" MinHeight="32">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding RoomNumber}" FontSize="10" Foreground="#333"/>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button Content="💾 Зберегти" Padding="10,6" Background="#2196F3" Foreground="White" FontSize="10" Command="{Binding SaveStudentCommand}"/>
+                                    <Button Content="✕ Скасувати" Padding="10,6" Background="#999" Foreground="White" FontSize="10" Command="{Binding CancelEditCommand}"/>
+                                </StackPanel>
+
+                                <TextBlock Text="{Binding StudentErrorMessage}" FontSize="10" Foreground="#F44336" TextWrapping="Wrap" IsVisible="{Binding StudentErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Список студентів (Row 1) -->
+                    <Grid Grid.Column="1" Grid.Row="1" RowDefinitions="Auto,*">
+                        <TextBlock Grid.Row="0" Text="Список студентів:" FontSize="13" FontWeight="Bold" Foreground="#333" Margin="20,15,20,10"/>
+
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" VerticalAlignment="Stretch">
+                            <ItemsControl ItemsSource="{Binding Students}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Margin="20,0,20,20" Spacing="12"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="White" BorderBrush="#DDD" BorderThickness="1" Padding="15" CornerRadius="5" Cursor="Hand">
+                                            <Grid ColumnDefinitions="*,90,90">
+                                                <StackPanel Grid.Column="0" Spacing="5">
+                                                    <TextBlock Text="{Binding FullName}" FontSize="13" FontWeight="Bold" Foreground="#1565C0"/>
+                                                    <TextBlock Text="{Binding StudentId}" FontSize="10" Foreground="#666"/>
+                                                    <TextBlock Text="{Binding Phone}" FontSize="10" Foreground="#666"/>
+                                                    <TextBlock Text="{Binding CachedRoomNumber, StringFormat='Кімната №{0}'}" FontSize="9" Foreground="#2E7D32" FontWeight="Bold" IsVisible="{Binding CachedRoomNumber}"/>
+                                                </StackPanel>
+                                                <Button Grid.Column="1" Content="✏️ Змінити"
+                                                        Padding="8,6"
+                                                        Background="#2196F3"
+                                                        Foreground="White"
+                                                        FontSize="10"
+                                                        VerticalAlignment="Center"
+                                                        Command="{Binding $parent[Window].DataContext.EditStudentCommand}"
+                                                        CommandParameter="{Binding}"/>
+                                                <Button Grid.Column="2" Content="❌ Видалити"
+                                                        Padding="8,6"
+                                                        Background="#F44336"
+                                                        Foreground="White"
+                                                        FontSize="10"
+                                                        VerticalAlignment="Center"
+                                                        Command="{Binding $parent[Window].DataContext.DeleteStudentCommand}"
+                                                        CommandParameter="{Binding}"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- КІМНАТИ -->
+            <TabItem Header="🏠 Кімнати" Foreground="black">
+                <Grid ColumnDefinitions="450,*">
+
+                    <!-- Ліва панель - форма -->
+                    <Border Grid.Column="0" Background="White" BorderBrush="#DDD" BorderThickness="0,0,1,0">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="20" Spacing="15">
+                                <TextBlock Text="📝 Додати кімнату" FontSize="14" FontWeight="Bold" Foreground="#1565C0"/>
+
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Номер:" FontSize="11" Foreground="#333" FontWeight="Bold"/>
+                                    <TextBox Text="{Binding RoomNumber}" Watermark="101" Padding="10,8" Foreground="#333"/>
+                                </StackPanel>
+
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Поверх:" FontSize="11" Foreground="#333" FontWeight="Bold"/>
+                                    <TextBox Text="{Binding RoomFloor}" Watermark="1" Padding="10,8" Foreground="#333"/>
+                                </StackPanel>
+
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Місткість:" FontSize="11" Foreground="#333" FontWeight="Bold"/>
+                                    <TextBox Text="{Binding RoomCapacity}" Watermark="2" Padding="10,8" Foreground="#333"/>
+                                </StackPanel>
+
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Ціна (грн):" FontSize="11" Foreground="#333" FontWeight="Bold"/>
+                                    <TextBox Text="{Binding RoomFee}" Watermark="3000" Padding="10,8" Foreground="#333"/>
+                                </StackPanel>
+
+                                <Button Content="➕ Додати кімнату"
+                                        Padding="15,12"
+                                        Background="#4CAF50"
+                                        Foreground="White"
+                                        FontSize="12"
+                                        FontWeight="Bold"
+                                        Command="{Binding AddRoomCommand}"/>
+
+                                <TextBlock Text="{Binding RoomErrorMessage}"
+                                          FontSize="12"
+                                          Foreground="#F44336"
+                                          TextWrapping="Wrap"
+                                          IsVisible="{Binding RoomErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+                                <!-- Інформація про обрану кімнату -->
+                                <Separator/>
+
+                                <TextBlock Text="Жителі кімнати:" FontSize="12" FontWeight="Bold" Foreground="#333"
+                                          IsVisible="{Binding SelectedRoomInfo}"/>
+                                <TextBlock Text="{Binding SelectedRoomInfo.RoomNumber, StringFormat='Кімната №{0}'}"
+                                          FontSize="11" Foreground="#1565C0" FontWeight="Bold"
+                                          IsVisible="{Binding SelectedRoomInfo}"/>
+
+                                <ItemsControl ItemsSource="{Binding StudentsInSelectedRoom}" IsVisible="{Binding SelectedRoomInfo}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Spacing="8"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#F5F5F5" BorderBrush="#DDD" BorderThickness="1" Padding="10" CornerRadius="3">
+                                                <StackPanel Spacing="2">
+                                                    <TextBlock Text="{Binding FullName}" FontSize="11" FontWeight="Bold" Foreground="#333"/>
+                                                    <TextBlock Text="{Binding Phone}" FontSize="9" Foreground="#666"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Права панель - список кімнат -->
+                    <Grid Grid.Column="1" RowDefinitions="Auto,*">
+                        <TextBlock Grid.Row="0" Text="Список кімнат (натисніть щоб побачити жителів):" FontSize="13" FontWeight="Bold" Foreground="#333" Margin="20,15,20,10"/>
+
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" VerticalAlignment="Stretch">
+                            <ItemsControl ItemsSource="{Binding Rooms}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Margin="20,0,20,20" Spacing="12"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Padding="0" Background="Transparent" BorderThickness="0"
+                                               Command="{Binding $parent[Window].DataContext.SelectRoomInfoCommand}"
+                                               CommandParameter="{Binding}">
+                                            <Border Background="White" BorderBrush="#DDD" BorderThickness="1" Padding="15" CornerRadius="5" Cursor="Hand">
+                                                <Grid ColumnDefinitions="*,80">
+                                                    <StackPanel Grid.Column="0" Spacing="5">
+                                                        <TextBlock Text="{Binding RoomNumber, StringFormat='Кімната №{0}'}" FontSize="13" FontWeight="Bold" Foreground="#1565C0"/>
+                                                        <TextBlock Text="{Binding DisplayOccupancy, StringFormat='Заселено: {0}'}" FontSize="10" Foreground="#2E7D32" FontWeight="Bold"/>
+                                                        <TextBlock Text="{Binding Floor, StringFormat='Поверх: {0}'}" FontSize="10" Foreground="#666"/>
+                                                        <TextBlock Text="{Binding MonthlyFee, StringFormat='Ціна: {0} грн'}" FontSize="10" Foreground="#666"/>
+                                                    </StackPanel>
+                                                    <Button Grid.Column="1" Content="❌ Видалити"
+                                                            Padding="5,5"
+                                                            Background="#F44336"
+                                                            Foreground="White"
+                                                            FontSize="10"
+                                                            Command="{Binding $parent[Window].DataContext.DeleteRoomCommand}"
+                                                            CommandParameter="{Binding}"/>
+                                                </Grid>
+                                            </Border>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- ПЛАТЕЖИ -->
+            <TabItem Header="💳 Платежі" Foreground="black">
+                <Grid RowDefinitions="Auto,*">
+                    <!-- Форма пошуку (Row 0) -->
+                    <Border Grid.Row="0" Background="White" BorderBrush="#DDD" BorderThickness="0,0,0,1" Padding="20">
+                        <StackPanel Spacing="15">
+                            <TextBlock Text="💰 Реєстрація та пошук платежів" FontSize="14" FontWeight="Bold" Foreground="#1565C0"/>
+
+                            <Grid ColumnDefinitions="*,*,*,Auto" ColumnSpacing="10">
+                                <StackPanel Grid.Column="0" Spacing="5">
+                                    <TextBlock Text="Пошук студента (ПІБ):" FontSize="11" FontWeight="Bold" Foreground="#333"/>
+                                    <TextBox Text="{Binding PaymentSearchStudent}" Watermark="Введіть ПІБ студента..." Padding="10,8" Foreground="#000000"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Spacing="5">
+                                    <TextBlock Text="Сума (грн):" FontSize="11" FontWeight="Bold" Foreground="#333"/>
+                                    <TextBox Text="{Binding PaymentAmount}" Watermark="3000" Padding="10,8" Foreground="#000000"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Spacing="5">
+                                    <TextBlock Text="Місяць:" FontSize="11" FontWeight="Bold" Foreground="#333"/>
+                                    <TextBox Text="{Binding PaymentMonth}" Watermark="Грудень" Padding="10,8" Foreground="#000000"/>
+                                </StackPanel>
+
+                                <Button Grid.Column="3" Content="🔍 Пошук"
+                                        Padding="15,16"
+                                        Background="#2196F3"
+                                        Foreground="White"
+                                        FontSize="11"
+                                        FontWeight="Bold"
+                                        VerticalAlignment="Bottom"
+                                        Command="{Binding SearchPaymentsCommand}"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                                    <Button Content="⚠️ Переглянути боржників"
+                                            Padding="15,10"
+                                            Background="#F44336"
+                                            Foreground="White"
+                                            FontSize="11"
+                                            FontWeight="Bold"
+                                            Command="{Binding ShowDebtorsCommand}"/>
+                                    <Button Content="📋 Всі платежі"
+                                            Padding="15,10"
+                                            Background="#2196F3"
+                                            Foreground="White"
+                                            FontSize="11"
+                                            FontWeight="Bold"
+                                            Command="{Binding ShowAllPaymentsCommand}"/>
+                                    <Button Content="✅ Додати оплату"
+                                            Padding="15,10"
+                                            Background="#4CAF50"
+                                            Foreground="White"
+                                            FontSize="11"
+                                            FontWeight="Bold"
+                                            Command="{Binding AddPaymentCommand}"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Text="{Binding PaymentErrorMessage}"
+                                      FontSize="11"
+                                      Foreground="#F44336"
+                                      TextWrapping="Wrap"
+                                      Margin="0,10,0,0"
+                                      IsVisible="{Binding PaymentErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Список платежів (Row 1) -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" VerticalAlignment="Stretch">
+                        <StackPanel Margin="20">
+                            <TextBlock FontSize="13" FontWeight="Bold" Foreground="#333" Margin="0,0,0,15" IsVisible="{Binding ShowingNormalPayments}" Text="Платежі і боржники:"/>
+                            <TextBlock FontSize="13" FontWeight="Bold" Foreground="#F44336" Margin="0,0,0,15" IsVisible="{Binding ShowingDebtors}" Text="⚠️ Боржники (неоплачені платежі):"/>
+                            <TextBlock FontSize="13" FontWeight="Bold" Foreground="#2196F3" Margin="0,0,0,15" IsVisible="{Binding ShowingAllPayments}" Text="📋 Всі платежи"/>
+
+                            <!-- Список платежів -->
+                            <ItemsControl ItemsSource="{Binding FilteredPayments}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Spacing="12"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="White" BorderBrush="#DDD" BorderThickness="1" Padding="15" CornerRadius="5">
+                                            <Grid ColumnDefinitions="*,150,150,80">
+                                                <StackPanel Grid.Column="0" Spacing="5">
+                                                    <TextBlock FontSize="12" FontWeight="Bold" Foreground="#333">
+                                                        <Run Text="Студент: "/>
+                                                        <Run Text="{Binding StudentFullName}"/>
+                                                    </TextBlock>
+                                                    <TextBlock FontSize="11" Foreground="#333">
+                                                        <Run Text="Сума: "/>
+                                                        <Run Text="{Binding Amount}"/>
+                                                        <Run Text=" грн"/>
+                                                    </TextBlock>
+                                                    <TextBlock FontSize="10" Foreground="#666">
+                                                        <Run Text="Дата: "/>
+                                                        <Run Text="{Binding PaymentDate}"/>
+                                                    </TextBlock>
+                                                    <TextBlock FontSize="10" Foreground="#999" Text="{Binding Description}"/>
+                                                </StackPanel>
+
+                                                <Button Grid.Column="1"
+                                                        Content="✅ Оплачено"
+                                                        Padding="10,8"
+                                                        Background="#4CAF50"
+                                                        Foreground="White"
+                                                        FontSize="10"
+                                                        FontWeight="Bold"
+                                                        Command="{Binding $parent[Window].DataContext.MarkAsPaidCommand}"
+                                                        CommandParameter="{Binding}"
+                                                        IsVisible="{Binding !IsPaid}"/>
+
+                                                <Button Grid.Column="2"
+                                                        Content="⚠️ Боржник"
+                                                        Padding="10,8"
+                                                        Background="#F44336"
+                                                        Foreground="White"
+                                                        FontSize="10"
+                                                        Command="{Binding $parent[Window].DataContext.MarkAsDebtCommand}"
+                                                        CommandParameter="{Binding}"
+                                                        IsVisible="{Binding IsPaid}"/>
+
+                                                <Button Grid.Column="3" Content="🗑️ Видалити"
+                                                        Padding="8,6"
+                                                        Background="#999"
+                                                        Foreground="White"
+                                                        FontSize="10"
+                                                        VerticalAlignment="Top"
+                                                        Command="{Binding $parent[Window].DataContext.DeletePaymentCommand}"
+                                                        CommandParameter="{Binding}"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- СТАТИСТИКА -->
+            <TabItem Header="📊 Статистика" Foreground="black">
+                <ScrollViewer>
+                    <StackPanel Margin="30" Spacing="20">
+                        <TextBlock Text="📈 Статистика системи" FontSize="18" FontWeight="Bold" Foreground="#333"/>
+
+                        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="15" RowSpacing="15">
+                            <Border Grid.Column="0" Grid.Row="0" Background="White" BorderBrush="#DDD" BorderThickness="1" Padding="25" CornerRadius="5">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="👥 Студентів" Foreground="#666" FontSize="12" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding TotalStudents}" FontSize="36" FontWeight="Bold" Foreground="#1565C0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="1" Grid.Row="0" Background="White" BorderBrush="#DDD" BorderThickness="1" Padding="25" CornerRadius="5">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="🏠 Кімнат" Foreground="#666" FontSize="12" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding TotalRooms}" FontSize="36" FontWeight="Bold" Foreground="#4CAF50"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" Grid.Row="0" Background="White" BorderBrush="#DDD" BorderThickness="1" Padding="25" CornerRadius="5">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="✅ Вільних" Foreground="#666" FontSize="12" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding AvailableRooms}" FontSize="36" FontWeight="Bold" Foreground="#FF9800"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="0" Grid.Row="1" Background="White" BorderBrush="#DDD" BorderThickness="1" Padding="25" CornerRadius="5">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="🛏️ Занято" Foreground="#666" FontSize="12" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding OccupiedRooms}" FontSize="36" FontWeight="Bold" Foreground="#9C27B0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="1" Grid.Row="1" Background="White" BorderBrush="#DDD" BorderThickness="1" Padding="25" CornerRadius="5">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="💳 Платежів" Foreground="#666" FontSize="12" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding TotalPayments}" FontSize="36" FontWeight="Bold" Foreground="#F44336"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+
+</Window>

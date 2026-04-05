@@ -1,0 +1,42 @@
+[
+  {
+    "Id": 7,
+    "RoomNumber": 102,
+    "Floor": 1,
+    "Capacity": 3,
+    "MonthlyFee": 800,
+    "Status": 1,
+    "DisplayOccupancy": "3/3",
+    "OccupiedCount": 3
+  },
+  {
+    "Id": 8,
+    "RoomNumber": 201,
+    "Floor": 2,
+    "Capacity": 2,
+    "MonthlyFee": 1000,
+    "Status": 0,
+    "DisplayOccupancy": "0/2",
+    "OccupiedCount": 0
+  },
+  {
+    "Id": 9,
+    "RoomNumber": 202,
+    "Floor": 2,
+    "Capacity": 2,
+    "MonthlyFee": 1000,
+    "Status": 1,
+    "DisplayOccupancy": "1/2",
+    "OccupiedCount": 1
+  },
+  {
+    "Id": 10,
+    "RoomNumber": 101,
+    "Floor": 10,
+    "Capacity": 10,
+    "MonthlyFee": 1000,
+    "Status": 1,
+    "DisplayOccupancy": "2/10",
+    "OccupiedCount": 2
+  }
+]
